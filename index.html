@@ -41,14 +41,16 @@
 
     <style>
         html { scroll-behavior: smooth; }
-        /* Pastel Background & Polaroid Setup */
+        /* Sky Background & Polaroid Setup */
         body {
-            background-color: #FFFDF0;
+            background-color: #8FC6F0;
             color: #2D3748;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background-image: radial-gradient(#E2E8F0 0.75px, transparent 0.75px);
-            background-size: 24px 24px;
         }
+
+        .sky-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+        .sky-bg svg { display: block; }
+        @media print { .sky-bg { display: none !important; } }
 
         .polaroid-frame {
             background: #ffffff;
@@ -101,6 +103,31 @@
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-purple-200">
+
+    <!-- SKY BACKGROUND (fixed, behind everything) -->
+    <div class="sky-bg" aria-hidden="true">
+        <svg width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#5FAEE8"/>
+                    <stop offset="0.55" stop-color="#8FC6F0"/>
+                    <stop offset="1" stop-color="#BFE0F8"/>
+                </linearGradient>
+                <filter id="cloudsFx" x="0" y="0" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.0055 0.0095" numOctaves="5" seed="23" result="noise"/>
+                    <feColorMatrix in="noise" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  4.2 0 0 0 -2.15"/>
+                    <feGaussianBlur stdDeviation="0.8"/>
+                </filter>
+                <filter id="grainFx" x="0" y="0" width="100%" height="100%">
+                    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"/>
+                    <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0"/>
+                </filter>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#skyGrad)"/>
+            <rect width="100%" height="100%" filter="url(#cloudsFx)"/>
+            <rect width="100%" height="100%" filter="url(#grainFx)"/>
+        </svg>
+    </div>
 
     <!-- MAIN CONTAINER -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 w-full flex-1">
@@ -191,7 +218,7 @@
             </button>
 
             <!-- TAB 3: LINKEDIN (CINDY LEONG) -->
-            <button onclick="switchTab('linkedin')" id="tab-linkedin" class="tab-btn group text-left transition-all duration-200 focus:outline-none col-span-2 sm:col-span-1">
+            <button onclick="switchTab('linkedin')" id="tab-linkedin" class="tab-btn group text-left transition-all duration-200 focus:outline-none">
                 <div class="bg-rose-100/90 hover:bg-rose-200/80 border-2 border-rose-200/80 rounded-2xl p-4 relative pt-10 shadow-xs transition-all h-full flex flex-col justify-between">
 
                     <svg class="paperclip" viewBox="0 0 24 48" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -211,8 +238,81 @@
                     </div>
 
                     <div class="mt-auto">
-                        <span class="text-[10px] font-bold text-rose-900 block uppercase tracking-wider">Session 03</span>
+                        <span class="text-[10px] font-bold text-rose-900 block uppercase tracking-wider">Session 03 · 13 Nov</span>
                         <span class="text-xl font-serif font-bold text-slate-800">LinkedIn</span>
+                    </div>
+                </div>
+            </button>
+
+
+            <!-- TAB: Session 04 -->
+            <button onclick="switchTab('tiktok')" id="tab-tiktok" class="tab-btn group text-left transition-all duration-200 focus:outline-none">
+                <div class="bg-fuchsia-100/90 hover:bg-fuchsia-200/80 border-2 border-fuchsia-200/80 rounded-2xl p-4 relative pt-10 shadow-xs transition-all h-full flex flex-col justify-between">
+
+                    <svg class="paperclip" viewBox="0 0 24 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 8V34C16 38.4183 12.4183 42 8 42C3.58172 42 0 38.4183 0 34V12C0 6.47715 4.47715 2 10 2C15.5228 2 20 6.47715 20 12V35" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+
+                    <div class="polaroid-frame p-2 pb-3 rounded-md mb-3 rotate-2 group-hover:rotate-0">
+                        <div class="bg-black h-24 rounded flex items-center justify-center p-2 overflow-hidden border border-slate-800">
+                            <svg class="h-14 w-14" viewBox="-1 -1 26 26" role="img" aria-label="TikTok logo" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.7 -0.7)"/>
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.7 0.7)"/>
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#ffffff"/>
+                            </svg>
+                        </div>
+                        <p class="font-sans text-center text-slate-800 text-[10px] mt-2.5 font-bold tracking-wider uppercase">YINREN</p>
+                    </div>
+
+                    <div class="mt-auto">
+                        <span class="text-[10px] font-bold text-fuchsia-900 block uppercase tracking-wider">Session 04</span>
+                        <span class="text-xl font-serif font-bold text-slate-800">TikTok</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- TAB: Session 05 · 4 Dec -->
+            <button onclick="switchTab('cape')" id="tab-cape" class="tab-btn group text-left transition-all duration-200 focus:outline-none">
+                <div class="bg-orange-100/90 hover:bg-orange-200/80 border-2 border-orange-200/80 rounded-2xl p-4 relative pt-10 shadow-xs transition-all h-full flex flex-col justify-between">
+
+                    <svg class="paperclip" viewBox="0 0 24 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 8V34C16 38.4183 12.4183 42 8 42C3.58172 42 0 38.4183 0 34V12C0 6.47715 4.47715 2 10 2C15.5228 2 20 6.47715 20 12V35" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+
+                    <div class="polaroid-frame p-2 pb-3 rounded-md mb-3 -rotate-2 group-hover:rotate-0">
+                        <div class="bg-[#EFE9DF] h-24 rounded flex items-center justify-center p-2 overflow-hidden border border-orange-200/70">
+                            <img src="data:image/png;base64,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" alt="Cape.io logo" class="w-full h-auto max-h-full object-contain">
+                        </div>
+                        <p class="font-sans text-center text-slate-800 text-[10px] mt-2.5 font-bold tracking-wider uppercase">VITALIY NECHAEV</p>
+                    </div>
+
+                    <div class="mt-auto">
+                        <span class="text-[10px] font-bold text-orange-900 block uppercase tracking-wider">Session 05 · 4 Dec</span>
+                        <span class="text-xl font-serif font-bold text-slate-800">Cape.io</span>
+                    </div>
+                </div>
+            </button>
+
+            <!-- TAB: Session 06 · 4 Dec -->
+            <button onclick="switchTab('mcsaatchi')" id="tab-mcsaatchi" class="tab-btn group text-left transition-all duration-200 focus:outline-none">
+                <div class="bg-indigo-100/90 hover:bg-indigo-200/80 border-2 border-indigo-200/80 rounded-2xl p-4 relative pt-10 shadow-xs transition-all h-full flex flex-col justify-between">
+
+                    <svg class="paperclip" viewBox="0 0 24 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 8V34C16 38.4183 12.4183 42 8 42C3.58172 42 0 38.4183 0 34V12C0 6.47715 4.47715 2 10 2C15.5228 2 20 6.47715 20 12V35" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+
+                    <div class="polaroid-frame p-2 pb-3 rounded-md mb-3 rotate-1 group-hover:rotate-0">
+                        <div class="bg-white h-24 rounded flex items-center justify-center p-2 overflow-hidden border border-slate-200">
+                            <svg class="w-full h-12" viewBox="0 0 200 48" role="img" aria-label="M&amp;C Saatchi logo" xmlns="http://www.w3.org/2000/svg">
+                                <text x="100" y="33" text-anchor="middle" font-family="'Plus Jakarta Sans', Helvetica, Arial, sans-serif" font-weight="800" font-size="27" letter-spacing="0.5" fill="#111">M&amp;C SAATCHI</text>
+                            </svg>
+                        </div>
+                        <p class="font-sans text-center text-slate-800 text-[10px] mt-2.5 font-bold tracking-wider uppercase">SHIVA GROVER · MELISSA YIK</p>
+                    </div>
+
+                    <div class="mt-auto">
+                        <span class="text-[10px] font-bold text-indigo-900 block uppercase tracking-wider">Session 06 · 4 Dec</span>
+                        <span class="text-xl font-serif font-bold text-slate-800">M&amp;C Saatchi</span>
                     </div>
                 </div>
             </button>
@@ -278,13 +378,13 @@
                 }
             </style>
 
-            <div class="text-center mb-6">
+            <div class="text-center mb-6 bg-white/80 backdrop-blur-md rounded-3xl border border-white/70 shadow-xs px-5 py-6 max-w-2xl mx-auto">
                 <span class="inline-block px-3 py-1 bg-sky-100 text-sky-800 border border-sky-200 rounded-full text-xs font-semibold uppercase tracking-wider mb-3">Knowledge Check</span>
                 <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-800">Three in a Row 🍒</h2>
                 <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-xl mx-auto">Tic-tac-toe rules: pick three tiles in a straight line (across, down or diagonal) that answer the prompt. Get the line right for points, and keep a streak going for bonus points.</p>
             </div>
 
-            <div class="ttt-card max-w-2xl mx-auto rounded-[28px] shadow-lg border border-sky-200/70 px-4 py-7 sm:px-10 sm:py-10">
+            <div class="ttt-card max-w-2xl mx-auto rounded-[28px] shadow-xl border-4 border-white/80 px-4 py-7 sm:px-10 sm:py-10">
                 <div class="relative z-10">
                     <!-- scoreboard -->
                     <div class="flex flex-wrap justify-center gap-2 mb-6 text-white text-xs sm:text-sm font-semibold">
@@ -357,11 +457,39 @@
                         why: "The <b>Brief Validator</b> checks the brief in a new chat with fresh eyes, <b>you</b> approve and save to the knowledge base, and the <b>Reviewer</b> checks everything against brand voice."
                     },
                     {
-                        source: "Mixed · both sessions",
-                        prompt: "Spot three things from NICK GOH's session (not LaunchLab's)",
-                        correct: ["Key visuals via Higgsfield", "Louis Vuitton 'Terra' demo", "Scheduled daily brief builder"],
-                        decoys: ["Supabase for user logins", "Deploy with tiiny.host", "Fork vs. clone", "Snapiq chrome extension", "Handoff to Claude Code", "index.html + styles.css"],
-                        why: "<b>Higgsfield</b>, the <b>LV 'Terra'</b> campaign and the <b>scheduled Marketing Brief Builder</b> came from Nick Goh. Everything else was LaunchLab's vibe-coding session."
+                        source: "LinkedIn · 13 Nov",
+                        prompt: "Three things that are TRUE from Cindy Leong's LinkedIn session",
+                        correct: ["Most B2B deals die from indecision", "LinkedIn is #2 most-cited by AI", "Most B2B buyers are Millennial/Gen Z"],
+                        decoys: ["Most B2B buyers are in-market today", "Company Pages earn most AI citations", "Only viral posts get cited by AI", "Short posts beat articles for AI", "Price is the #1 buying driver", "One expert fan is enough to win"],
+                        why: "40–60% of B2B deals are lost to <b>indecision</b>, not competitors. LinkedIn is the <b>#2 most-cited domain</b> in AI search, and <b>Millennials and Gen Z</b> now make up most B2B buyers. (75% of LinkedIn's AI citations come from individual creators, not Company Pages, and long-form articles earn 6.5x more.)"
+                    },
+                    {
+                        source: "TikTok · Yinren",
+                        prompt: "Three lessons from Yinren's TikTok session",
+                        correct: ["Make content people choose to watch", "Start with ~70:30 creator-to-brand", "TikTok covers the full funnel"],
+                        decoys: ["TikTok is only for Gen Z", "TikTok is only for awareness", "AI content beats creators today", "Optimise for views alone", "Interrupt the scroll with long ads", "Make 90% of content brand-led"],
+                        why: "Earn attention with content people <b>choose to watch</b>, start around a <b>70:30 creator-to-brand</b> mix, and use TikTok across the <b>whole funnel</b>, from discovery to purchase. Its communities span every age group, and audiences aren't warming to much AI-made content yet."
+                    },
+                    {
+                        source: "Cape.io · 4 Dec",
+                        prompt: "Three ideas from Vitaliy Nechaev's Cape.io session",
+                        correct: ["Same AI tools lead to the same ideas", "Automation cuts ~70% of ad production", "Go where competition is thin"],
+                        decoys: ["Always use ChatGPT's first idea", "AI agents already book most rides", "Go where the crowd already is", "A polished deck alone wins the job", "Your job title follows you everywhere", "Market rules never change"],
+                        why: "When everyone uses the <b>same AI tools</b>, ideas converge, so lead with your own insight. Cape.io's automation cuts <b>~70% of manual production</b>, and Vitaliy's career advice: <b>go where competition is thin</b>, because your network (not your title) follows you from job to job."
+                    },
+                    {
+                        source: "M&C Saatchi · 4 Dec",
+                        prompt: "Three takeaways from Shiva Grover & Melissa Yik at M&C Saatchi",
+                        correct: ["Creative is the new targeting", "TikTok rivals Google search in SEA", "Human creators beat AI influencers"],
+                        decoys: ["GEO completely replaces SEO", "Reddit doesn't affect AI answers", "Narrow targeting beats broad on Meta", "AI influencers win by 15x", "Search only happens on Google", "Test colours, not concepts"],
+                        why: "With broad, automated delivery, <b>creative is the new targeting</b>. In Southeast Asia, <b>TikTok rivals Google</b> for search among 18–35s, and <b>human creators</b> reportedly outperformed AI influencers by up to 15x. GEO <i>complements</i> SEO, and Reddit is a top GEO source."
+                    },
+                    {
+                        source: "Mixed · TikTok vs LinkedIn",
+                        prompt: "Spot three things from the TIKTOK session (not LinkedIn's)",
+                        correct: ["Share of eyeball = MAU × time", "Coca-Cola's local salted flavour", "Nescafé riding a creator trend"],
+                        decoys: ["Thought Leader Ads", "The 95:5 rule", "Fear of Messing Up", "The buyer's 'Day One' list", "Post 2–3x per week", "1.3B+ members"],
+                        why: "<b>Share of eyeball</b>, <b>Coca-Cola's</b> local flavour and <b>Nescafé's</b> creator-led trend all came from Yinren's TikTok session. The rest are from Cindy Leong's LinkedIn talk on B2B buying and AI visibility."
                     }
                 ];
                 const LINES = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
@@ -490,13 +618,13 @@
                     try { best = +localStorage.getItem('tttBest') || 0; if (score > best) { localStorage.setItem('tttBest', score); } } catch (e) {}
                     const newBest = score > best && score > 0;
                     const title = correctLines === ROUNDS.length ? 'Front-row legend 🏆'
-                        : correctLines >= 3 ? 'Star student ⭐'
+                        : correctLines >= Math.ceil(ROUNDS.length * 0.6) ? 'Star student ⭐'
                         : correctLines >= 1 ? 'Getting there 🌱'
                         : 'Time for a rewatch 🍿';
                     $('tttStage').innerHTML = `
                         <div class="text-center text-white py-4">
                             <p class="ttt-hand text-3xl sm:text-4xl mb-2">Game over!</p>
-                            <div class="text-6xl mb-3" aria-hidden="true">${'🍒'.repeat(Math.max(1, correctLines))}</div>
+                            <div class="text-4xl sm:text-5xl mb-3 break-words" aria-hidden="true">${'🍒'.repeat(Math.max(1, correctLines))}</div>
                             <p class="text-5xl font-extrabold mb-1">${score}<span class="text-xl font-semibold opacity-80"> / ${max}</span></p>
                             <p class="text-lg font-bold mb-1">${title}</p>
                             <p class="text-sm opacity-90 mb-1">${correctLines} of ${ROUNDS.length} lines correct · best streak ${bestStreak} 🔥</p>
@@ -578,13 +706,59 @@
             linkedin: {
                 id: 'linkedin',
                 title: "LinkedIn",
-                tagline: "Session notes coming soon",
+                tagline: "Connect & Influence Through LinkedIn: Audiences, Brand & AI Visibility",
                 speakerName: "Cindy Leong",
-                company: "LinkedIn",
+                company: "Head of Scaled Agency Growth, APAC · LinkedIn Marketing Solutions",
                 badgeColor: "bg-rose-100 text-rose-800 border-rose-200",
                 heroGradient: "from-rose-500/10 via-pink-500/5 to-transparent",
                 keyTakeaways: [
-                    "Coming soon: key takeaways from this session will be added shortly. ✨"
+                    "Win the Whole Buying Group: B2B journeys average ~10 months with 6 to 20+ people involved, and 40–60% of deals are lost to indecision, not competitors. Vendors known by the whole buying group are 20x more likely to be bought, so sell 'buyability', not just capability.",
+                    "Digital Natives Are Now the Buyers: Most B2B buyers are now Millennials or Gen Z, and they expect ungated content, video and an easy way to compare and buy. LinkedIn's first-party data (job title, seniority, company, skills) lets brands reach exactly the right people.",
+                    "If AI Can't Find You, It Can't Recommend You: LinkedIn is the #2 most-cited domain across AI search. Original, structured expert content (800–1,200-word articles, posting 2–3x a week, native video, Thought Leader Ads) earns the citations that shape what buyers see first."
+                ]
+            },
+            tiktok: {
+                id: 'tiktok',
+                title: "TikTok",
+                tagline: "Building Brands Through Creativity, Community & Commerce",
+                speakerName: "Yinren",
+                initials: "Y",
+                company: "TikTok",
+                badgeColor: "bg-fuchsia-100 text-fuchsia-800 border-fuchsia-200",
+                heroGradient: "from-fuchsia-500/10 via-cyan-500/5 to-transparent",
+                keyTakeaways: [
+                    "One Connected Funnel: TikTok links discovery, consideration and purchase in a single journey. Entertaining content builds awareness, creators build trust, and shopping features drive conversion, and every interaction sharpens what people see next.",
+                    "Earn Attention, Don't Interrupt It: Make content people choose to watch. Emotional connection drives loyalty (82% of consumers, per the session), and brands like Coca-Cola and Nescafé grew by turning local cultural trends into products and moments.",
+                    "Creators as Partners: Start around a 70:30 creator-to-brand content mix, match formats like micro-dramas, ASMR and tips to each community (not just Gen Z), and use AI to speed up production without losing human insight, since audiences aren't warming to much AI-made content yet."
+                ]
+            },
+            cape: {
+                id: 'cape',
+                title: "Cape.io",
+                tagline: "What We're Seeing in 2026 & What's Coming in 2027",
+                speakerName: "Vitaliy Nechaev",
+                company: "Head of ASEAN · Cape.io",
+                badgeColor: "bg-orange-100 text-orange-800 border-orange-200",
+                heroGradient: "from-orange-500/10 via-amber-500/5 to-transparent",
+                keyTakeaways: [
+                    "Beware AI Sameness: When everyone uses the same AI tools, ideas converge. Start from consumer insight and your own point of view, then use AI to challenge and expand it. In hiring, the candidates willing to take risks were the ones who stood out.",
+                    "Scale Creative with Automation: Cape.io plans, creates, personalises and publishes campaigns across Meta, TikTok and Google from one platform, with feed-powered creative that updates prices, products and markets automatically. That's about 70% less manual production and ~30% better ad performance.",
+                    "Career Moves for the Next Decade: Market rules reset roughly every 10 years. Go where competition is thin rather than where the crowd already is, build your career in Asia while you're young, and treat your network as the one asset that follows you from job to job."
+                ]
+            },
+            mcsaatchi: {
+                id: 'mcsaatchi',
+                title: "M&C Saatchi",
+                tagline: "Media, Discovery & Creative Effectiveness in the AI Era",
+                speakerName: "Shiva Grover & Melissa Yik",
+                initials: "SM",
+                company: "M&C Saatchi",
+                badgeColor: "bg-indigo-100 text-indigo-800 border-indigo-200",
+                heroGradient: "from-indigo-500/10 via-violet-500/5 to-transparent",
+                keyTakeaways: [
+                    "Search Is Fragmenting: In parts of Southeast Asia, TikTok rivals Google as a search engine for 18–35s, and AI answers are a new front door. Generative Engine Optimisation (GEO) complements SEO, with community sources like Reddit shaping what AI says about a brand.",
+                    "Creative Is the New Targeting: As delivery becomes broad and automated (e.g. Meta Advantage+), the creative itself finds the audience. Test genuinely different concepts like humour, demos and episodic micro-dramas, not just new colours or copy.",
+                    "Humans Still Win Trust: Human creators reportedly outperformed AI influencers by up to 15x. Use AI for production and variation, but rely on people for lived experience, cultural nuance and community trust, and judge formats on real business outcomes."
                 ]
             }
         };
